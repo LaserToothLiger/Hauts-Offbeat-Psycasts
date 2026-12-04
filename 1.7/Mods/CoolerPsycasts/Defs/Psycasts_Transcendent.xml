@@ -227,6 +227,7 @@
         <activityOffset>50</activityOffset>
 		<stopAtActivity>9999</stopAtActivity>
       </li>
+	  <li Class="HautsFramework.CompProperties_AbilityCanOnlyTargetFleshExcludeSynths" />
     </comps>
   </AbilityDef>
   <AbilityDef ParentName="PsycastBase">

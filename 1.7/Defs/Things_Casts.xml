@@ -270,6 +270,7 @@
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <building>
       <combatPower>45</combatPower>
+      <expandHomeArea>false</expandHomeArea>
       <ai_combatDangerous>true</ai_combatDangerous>
       <turretGunDef>HVP_Gun_MiniTurretMech</turretGunDef>
       <turretBurstCooldownTime>2.5</turretBurstCooldownTime>

@@ -333,14 +333,10 @@ namespace HOP_CoolerPsycasts
                     if (ModsConfig.AnomalyActive && (pawn.RaceProps.IsAnomalyEntity || pawn.IsMutant))
                     {
                         pawn.health.AddHediff(this.Props.hediffEntities, null);
-                    }
-                    else if (pawn.RaceProps.IsFlesh)
-                    {
+                    } else if (ModCompatibilityUtility.IsFleshExcludeSynthetics(pawn)) {
                         CompAbilityEffect_GiveMentalState.TryGiveMentalState(this.Props.mentalState, pawn, this.parent.def, StatDefOf.PsychicSensitivity, this.parent.pawn, false);
                         RestUtility.WakeUp(pawn, true);
-                    }
-                    else
-                    {
+                    } else {
                         pawn.health.AddHediff(this.Props.hediffMechs, null);
                     }
                 }
@@ -362,9 +358,7 @@ namespace HOP_CoolerPsycasts
                 if (h != null)
                 {
                     h.Severity += h.def.initialSeverity;
-                }
-                else
-                {
+                } else {
                     this.parent.pawn.health.AddHediff(HediffMaker.MakeHediff(this.Props.bonusHediffOnSelf, this.parent.pawn, null));
                 }
             }

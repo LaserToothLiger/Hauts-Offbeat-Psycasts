@@ -16,6 +16,7 @@
 	<comps>
 	  <li Class="HautsFramework.HediffCompProperties_PhylumMorphsHediff">
 		<hediffIfInorganic>HVP_PsychicAgonyMech</hediffIfInorganic>
+		<androidsAreInorganic>true</androidsAreInorganic><!--VRE Androids and Big and Small 'sapient' mechanical pawns are treated as mechs-->
 	  </li>
 	</comps>
   </HediffDef>

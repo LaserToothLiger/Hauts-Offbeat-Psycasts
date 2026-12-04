@@ -454,7 +454,7 @@
 				<li Class="PatchOperationReplace">
 					<xpath>Defs/AbilityDef[defName = "HVP_EvictionSkip"]/description</xpath>
 					<value>
-						<description>Banish the target somewhere far, far away, removing it from the sphere of immediate concern.\n\nUnlike other conjuration spells, weight, size, and lack of magical sensitivity do not affect whether an object is targetable.</description>
+						<description>Banish the target to another plane of existence.\n\nUnlike other conjuration spells, weight, size, and lack of magical sensitivity do not affect whether an object is targetable.</description>
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">

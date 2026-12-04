@@ -200,6 +200,7 @@
         <clamorType>Ability</clamorType>
         <clamorRadius>10</clamorRadius>
       </li>
+	  <li Class="HautsFramework.CompProperties_AbilityCanOnlyTargetFleshExcludeSynths" />
     </comps>
   </AbilityDef>
   

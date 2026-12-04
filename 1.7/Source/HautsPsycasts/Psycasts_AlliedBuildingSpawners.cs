@@ -134,7 +134,7 @@ namespace HautsPsycasts
             {
                 return;
             }
-            if (!StaticCollectionsClass.floating_animals.Contains(p))
+            if (!p.floatingAnimal)
             {
                 int stunTime = (6 * Building_TrapStunner.DamageRandomFactorRange.RandomInRange / p.BodySize).SecondsToTicks();
                 p.stances.stunner.StunFor(stunTime, this, false, true, false);

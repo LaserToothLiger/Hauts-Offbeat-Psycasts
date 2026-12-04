@@ -136,7 +136,7 @@ namespace HautsPsycasts
         public override void AffectPawn(Pawn pawn)
         {
             base.AffectPawn(pawn);
-            if (pawn.stances != null && !StaticCollectionsClass.floating_animals.Contains(pawn) && !pawn.Flying)
+            if (pawn.stances != null && !pawn.floatingAnimal && !pawn.Flying)
             {
                 pawn.stances.stagger.StaggerFor(this.Props.staggerFor.RandomInRange, this.Props.staggerPower);
             }

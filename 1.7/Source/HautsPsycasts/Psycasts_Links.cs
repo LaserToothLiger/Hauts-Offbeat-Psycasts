@@ -157,12 +157,10 @@ namespace HautsPsycasts
         }
         protected override void TransformThis()
         {
-            if (this.Pawn.stances != null && !this.Pawn.RaceProps.IsFlesh)
+            if (this.Pawn.stances != null && !ModCompatibilityUtility.IsFleshExcludeSynthetics(this.Pawn))
             {
                 this.Pawn.stances.stunner.StunFor(this.Props.mechStunTime.RandomInRange, null);
-            }
-            else
-            {
+            } else {
                 base.TransformThis();
             }
         }
