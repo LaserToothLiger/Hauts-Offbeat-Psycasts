@@ -230,9 +230,7 @@ namespace HautsPsycasts
                     if (!Rand.Chance(chanceToLose) || !this.innerContainer[i].def.destroyable)
                     {
                         this.innerContainer.TryDrop(this.innerContainer[i], this.Pawn.PositionHeld, this.Pawn.MapHeld, ThingPlaceMode.Near, out Thing thing);
-                    }
-                    else
-                    {
+                    } else {
                         this.innerContainer[i].Destroy();
                         lostAnItem = true;
                     }
@@ -245,9 +243,7 @@ namespace HautsPsycasts
                     if (!Rand.Chance(chanceToLose) || !this.innerContainer[i].def.destroyable)
                     {
                         this.innerContainer.TryTransferToContainer(this.innerContainer[i], this.Pawn.inventory.innerContainer, this.innerContainer[i].stackCount, out Thing thing);
-                    }
-                    else
-                    {
+                    } else {
                         this.innerContainer[i].Destroy();
                         lostAnItem = true;
                     }

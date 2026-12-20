@@ -806,7 +806,7 @@
         <hediffGivers>
           <li Class="HediffGiver_Random">
             <hediff>Carcinoma</hediff>
-            <mtbDays>80</mtbDays>
+            <mtbDays>60</mtbDays>
             <canAffectAnyLivePart>true</canAffectAnyLivePart>
           </li>
         </hediffGivers>

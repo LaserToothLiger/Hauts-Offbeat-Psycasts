@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using HautsFramework;
 using RimWorld;
 using RimWorld.Planet;
 using System.Reflection;
@@ -15,6 +16,8 @@ namespace HautsPsycasts
             Harmony harmony = new Harmony(id: "rimworld.hautarche.hautspsycasts");
             harmony.Patch(AccessTools.Method(typeof(Caravan), nameof(Caravan.GetGizmos)),
                           postfix: new HarmonyMethod(patchType, nameof(HVPGetGizmosPostfix)));
+            harmony.Patch(AccessTools.Method(typeof(WorldComponent_HautsDelayedResurrections), nameof(WorldComponent_HautsDelayedResurrections.PreResurrectionModdedCorpseInteractions)),
+                          postfix: new HarmonyMethod(patchType, nameof(HVPPreResurrectionModdedCorpseInteractionsPostfix)));
             harmony.Patch(AccessTools.Method(typeof(ThingSetMaker), nameof(ThingSetMaker.Generate), new[] { typeof(ThingSetMakerParams) }),
                           postfix: new HarmonyMethod(patchType, nameof(HVP_ThingSetMaker_GeneratePostfix)));
             harmony.Patch(AccessTools.Method(typeof(Hediff_Psylink), nameof(Hediff_Psylink.TryGiveAbilityOfLevel)),
@@ -46,6 +49,32 @@ namespace HautsPsycasts
                         foreach (Gizmo giz2 in hchs.CompGetGizmos())
                         {
                             yield return giz2;
+                        }
+                    }
+                }
+            }
+        }
+        //jettison corpses that are undergoing delayed resurrection from a vault skip in a caravan into the caravan's inventory, as otherwise the pawn will immediately disappear from the caravan upon resurrecting
+        public static void HVPPreResurrectionModdedCorpseInteractionsPostfix(Corpse corpse)
+        {
+            foreach (Caravan c in Find.WorldObjects.Caravans)
+            {
+                foreach (Pawn p in c.PawnsListForReading)
+                {
+                    p.health.hediffSet.TryGetHediff(HVPDefOf.HVP_Hammerspace, out Hediff hediff);
+                    if (hediff != null)
+                    {
+                        HediffComp_Hammerspace hchs = hediff.TryGetComp<HediffComp_Hammerspace>();
+                        if (hchs != null)
+                        {
+                            foreach (Thing t in hchs.innerContainer)
+                            {
+                                if (t == corpse)
+                                {
+                                    hchs.innerContainer.TryTransferToContainer(corpse, hchs.Pawn.inventory.innerContainer, corpse.stackCount, out Thing thing);
+                                    return;
+                                }
+                            }
                         }
                     }
                 }
